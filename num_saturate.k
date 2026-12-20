@@ -1,6 +1,6 @@
 namespace num_saturate;
 import std;
-import .internal.core;
+import .internal.num_saturate_core;
 
 struct SatResult {
     value:     i64  = 0,
@@ -14,7 +14,7 @@ fn saturate_diagnostic(rc: i64) -> const u8[:] {
 
 fn saturating_add(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64 {
     out = SatResult { .. };
-    if !core::valid_bounds(lo, hi) {
+    if !num_saturate_core::valid_bounds(lo, hi) {
         return 1;
     }
     let raw = a + b;
