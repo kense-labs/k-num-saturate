@@ -3,8 +3,14 @@
 建议导入名为 `num_saturate`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-saturating_add(input, options) -> Result
-saturate_diagnostic(error) -> Diagnostic
+saturating_add(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64
+saturating_sub(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64
+saturating_mul(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64
+saturating_div(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64
+saturating_neg(a: i64, lo: i64, hi: i64, out: SatResult&) -> i64
+saturating_abs(a: i64, lo: i64, hi: i64, out: SatResult&) -> i64
+clamp(val: i64, lo: i64, hi: i64, out: SatResult&) -> i64
+saturate_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

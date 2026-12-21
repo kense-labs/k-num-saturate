@@ -22,4 +22,20 @@ fn main() {
             k += 1;
         }
     }
+    // Exercise clamp, saturating_mul, saturating_div, saturating_neg, saturating_abs
+    var r2 = num_saturate::SatResult { .. };
+    let rc1 = num_saturate::clamp(9, -5, 5, r2);
+    law(k, true, r2.saturated, rc1 == 0 && r2.value == 5);
+    k += 1;
+    let rc2 = num_saturate::saturating_mul(3, -4, -10, 10, r2);
+    law(k, true, r2.saturated, rc2 == 0 && r2.value == -10);
+    k += 1;
+    let rc3 = num_saturate::saturating_div(12, 3, -5, 5, r2);
+    law(k, false, r2.saturated, rc3 == 0 && r2.value == 4);
+    k += 1;
+    let rc4 = num_saturate::saturating_neg(-7, -5, 5, r2);
+    law(k, true, r2.saturated, rc4 == 0 && r2.value == 5);
+    k += 1;
+    let rc5 = num_saturate::saturating_abs(-3, 0, 5, r2);
+    law(k, false, r2.saturated, rc5 == 0 && r2.value == 3);
 }
