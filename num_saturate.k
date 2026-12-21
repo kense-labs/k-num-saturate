@@ -7,12 +7,12 @@ struct SatResult {
     saturated: bool = false,
 }
 
-fn saturate_diagnostic(rc: i64) -> const u8[:] {
+inline fn saturate_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid saturation bounds (lo > hi)";
 }
 
-fn saturating_add(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64 {
+inline fn saturating_add(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64 {
     out = SatResult { .. };
     if !num_saturate_core::valid_bounds(lo, hi) {
         return 1;
@@ -30,6 +30,6 @@ fn saturating_add(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64 {
     return 0;
 }
 
-fn saturating_sub(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64 {
+inline fn saturating_sub(a: i64, b: i64, lo: i64, hi: i64, out: SatResult&) -> i64 {
     return saturating_add(a, -b, lo, hi, out);
 }
