@@ -4,5 +4,12 @@
   "mutant": [
     "if raw > hi",
     "if raw >= hi"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 41,
+    "prefix": 40,
+    "previousFull": 36,
+    "previousSource": "65653253329a1cde9af767ce87ea220738828d35",
+    "preservedRowsSha256": "aaaabbdf66f5cfbc4b6769aeb1b11a8f4c02290de69b495fee867cc69133c441"
+  }
 }
